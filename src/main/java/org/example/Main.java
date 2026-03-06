@@ -1,17 +1,47 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        Scanner sc = new Scanner(System.in);
+
+        Product p = new Product();
+
+        System.out.print("Enter ID: ");
+        p.setId(sc.nextInt());
+        sc.nextLine();
+
+        System.out.print("Enter Name: ");
+        p.setName(sc.nextLine());
+
+        System.out.print("Enter Thumbnail: ");
+        p.setThumbnail(sc.nextLine());
+
+        System.out.print("Enter Price: ");
+        p.setPrice(sc.nextDouble());
+
+        System.out.print("Enter Quantity: ");
+        p.setQty(sc.nextInt());
+        sc.nextLine();
+
+        System.out.print("Enter Description: ");
+        p.setDescription(sc.nextLine());
+
+        System.out.println("\nProduct Information:");
+        p.displayInfo();
+
+        System.out.print("\nEnter order quantity: ");
+        int orderQty = sc.nextInt();
+
+        if(p.checkAvailability(orderQty)){
+            double total = p.placeOrder(orderQty);
+            System.out.println("Order successful!");
+            System.out.println("Total price: " + total);
+            System.out.println("Remaining quantity: " + p.getQty());
+        }else{
+            System.out.println("Not enough quantity in stock.");
         }
     }
 }
